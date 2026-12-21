@@ -1,0 +1,7 @@
+# Installed by github.com/simcap/cursorconfig (install.sh --lock)
+# Root-owned and highest precedence: user config cannot override it.
+# Blocks --yolo, /always-approve, Ctrl+O, Shift+Tab into always-approve,
+# and catch-all allow rules such as "*". Deny rules still apply.
+
+[ui]
+disable_bypass_permissions_mode = true

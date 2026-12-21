@@ -1,0 +1,44 @@
+# Installed by github.com/simcap/cursorconfig
+
+[ui]
+permission_mode = "auto"                 # "ask" is stricter: prompts for everything not allowed
+remember_tool_approvals = false          # no "Always allow" shortcuts
+default_selected_permission = "allow_once"
+
+[sandbox]
+profile = "strict-dev"                   # defined in ~/.grok/sandbox.toml
+auto_allow_bash = false
+
+[tools]
+respect_gitignore = true                 # search/read tools skip gitignored files
+
+[features]
+telemetry = false
+
+[telemetry]
+trace_upload = false
+
+[permission]
+# Evaluation order: deny > ask > allow
+rules = [
+  { action = "deny", tool = "bash", pattern = "sudo *" },
+  { action = "deny", tool = "bash", pattern = "su *" },
+  { action = "deny", tool = "bash", pattern = "rm -rf /*" },
+  { action = "deny", tool = "bash", pattern = "rm -rf ~*" },
+  { action = "deny", tool = "bash", pattern = "curl * | sh*" },
+  { action = "deny", tool = "bash", pattern = "curl * | bash*" },
+  { action = "deny", tool = "bash", pattern = "wget * | sh*" },
+  { action = "deny", tool = "bash", pattern = "wget * | bash*" },
+  { action = "deny", tool = "bash", pattern = "git config *" },
+  { action = "deny", tool = "bash", pattern = "git remote *" },
+  { action = "deny", tool = "bash", pattern = "npm publish*" },
+  { action = "deny", tool = "read", pattern = "**/.env" },
+  { action = "deny", tool = "read", pattern = "**/.env.*" },
+  { action = "deny", tool = "read", pattern = "**/.ssh/**" },
+  { action = "deny", tool = "read", pattern = "**/.aws/**" },
+  { action = "deny", tool = "read", pattern = "**/*.pem" },
+  { action = "deny", tool = "read", pattern = "**/*.key" },
+  { action = "ask",  tool = "bash", pattern = "git push*" },
+  { action = "ask",  tool = "mcp" },
+  { action = "ask",  tool = "webfetch" },
+]

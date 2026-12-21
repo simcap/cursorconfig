@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "~/.grok/hooks/scripts/guard-shell.sh", "timeout": 10, "failClosed": true }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          { "type": "command", "command": "~/.grok/hooks/scripts/guard-read.sh", "timeout": 10, "failClosed": true }
+        ]
+      }
+    ]
+  }
+}
